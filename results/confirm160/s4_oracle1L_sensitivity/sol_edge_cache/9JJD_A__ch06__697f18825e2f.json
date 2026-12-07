@@ -1,0 +1,1 @@
+{"target_id": "9JJD_A", "chunk_idx": 6, "n_req": 1, "n_valid_sol": 1, "n_prior_fallback": 0, "tokens": 7314, "parsed": {"5_48": {"omega_deg": 178.0, "theta_ij_deg": -110.0, "theta_ji_deg": 70.0, "phi_ij_deg": 95.0, "phi_ji_deg": 105.0, "source": "sol", "prior_fallback": false}}}

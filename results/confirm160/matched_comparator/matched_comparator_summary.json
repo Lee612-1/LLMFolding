@@ -1,0 +1,40 @@
+{
+  "checkpoint_path": "/hpc2ssd/JH_DATA/spooler/yli106/llmfold_v2/results/confirm160/matched_comparator/matched_evidence_transformer_best.pt",
+  "checkpoint_sha256": "b8edf9e4ac2f3b98ea623c412e7ae99ed7da19bf6abdd85f49dd02d59f26fbbf",
+  "n_params": 656452,
+  "n_train": 474,
+  "n_val": 41,
+  "best_epoch": 50,
+  "val_theta_mae_full_deg": 72.368,
+  "val_theta_mae_sseq_deg": 72.442,
+  "val_theta_mae_comb_deg": 72.405,
+  "config": {
+    "d_model": 128,
+    "n_blocks": 4,
+    "n_heads": 4,
+    "d_ff": 256,
+    "max_len": 512,
+    "dropout": 0.1
+  },
+  "seed": 42,
+  "optimizer": "AdamW(lr=0.002, wd=0.001, CosineAnnealingLR, epochs=60, grad_accum=4)",
+  "loss": "CE(theta_24) + NLL(sym_prob_omega_24) + 0.75*CE(phi_12) on native <20A |i-j|>=6",
+  "decoder": "min_expected_angular_error_bin_center(tie_tol=1e-12, smallest_index)",
+  "train_ids_sha256": "e639cf372005b65fdf5eba7f32cb26fcaf8a3d26c838be49d531498ec7951a81",
+  "val_ids_sha256": "abbd6693a5531bb5628c202a8c5717e5530aac70628bfc03c46db081878bf0a6",
+  "dev24_audit": {
+    "n_families": 24,
+    "packet_exact_match_count": 24,
+    "dev24_eqfam_theta_mae_deg": 71.673,
+    "dev24_eqfam_omega_mae_deg": 73.095,
+    "dev24_eqfam_phi_mae_deg": 27.356,
+    "dev24_eqfam_base_theta_mae_deg": 51.935,
+    "sample_packet_digests": {
+      "1KP6_A": "595e857b289a6a6e10a107afab5b51153711b677e0a6e8331118de5a725b62c1",
+      "1Y9L_A": "5aa76d599ae3b995628cffae43aec2bc9a438e342397ac5de78ba6134a0c1e7e",
+      "3OC8_A": "1ec8dd1ad65c01f18079c43c4b319c7d0d5624360a333655eb437f5330138c17",
+      "3T4R_A": "6784c93a751801a56674a12ffd3a4988955de13507f97c731370584743fb3efc",
+      "4EYT_A": "6f1faffc7763105440a8ade852fef10f3c31a2646c92e3f98ad2c5b2afe3fd67"
+    }
+  }
+}

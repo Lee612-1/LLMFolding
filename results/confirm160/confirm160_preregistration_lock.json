@@ -1,0 +1,154 @@
+{
+  "preregistration_sha256": "2ea4e752fd9a7c26f1fed11d21e5aaf501691ab3d0cd730dd19475e79f577f41",
+  "preimage": {
+    "lock_version": "v6_amended_post_codex18_pre_api",
+    "superseded_v1_lock_sha256": "013b8fa867e86c677e1dc222a9649caca129245fdaf7df0e3fd77a4f5173691f",
+    "superseded_v2_lock_sha256": "27cb87f3434f4ebb7e3aaa789bfc33ad21d7ffd047a45fca3e876a83e60fb9fc",
+    "superseded_v3_lock_sha256": "4ee9c879feb8274102f4a62248343a429ce640096203da40060ddd6cd45813ba",
+    "superseded_v4_lock_sha256": "c56f7b973a789622a500446d80da882d61a9706f9c279c932c03966add135f0f",
+    "superseded_v5_lock_sha256": "a951dcaa260b87236ffc53fb48fa5fcaa9fe9c4b21873d0c06b153a96c23f931",
+    "timestamp_utc": "2026-12-05T08:35:46Z",
+    "paper_working_title": "Measuring Inter-Residue 3D Orientation Information in Sequence-Conditioned Language Models: Representations, Evidence Attribution, and Feedback Echoing",
+    "cohort_composition_amended_pre_api": {
+      "total": 160,
+      "casp16": 4,
+      "temporal_2026": 27,
+      "temporal_2026_zero_pre2026_rcsb30_homologs_exhaustive": 18,
+      "filler_2022_2025": 129
+    },
+    "confirm32_allocation_formula": "(28) * n_stratum / (156) across nonempty (temporal_2026 / filler_2022_2025) x depth_bin(Neff<20 vs >=20), Hamilton largest-remainder, sha256 tie-break and pick order.",
+    "primary_confirmatory_hypothesis": {
+      "id": "H1",
+      "alpha_one_sided": 0.05,
+      "multiplicity_rule": "Sole primary hypothesis; full 7-component conjunction taking p_H1 = max_k p_k AND requiring ALL 6 coprimary cells >=95.0% post-retry validity with 960/960 authenticated calls.",
+      "components": [
+        "Each of 6 coprimary interfaces ({gpt-6.2-astra, gpt-6.2-sol} x {raw_ori_only, coarse_prob_bins, local_vec_twist}): equal-family directed-theta skill MAE(frozen_90fam_prior) - MAE(interface) < +5.0 deg",
+        "GeoOrientNet-Base assay sensitivity check: equal-family directed-theta skill > +10.0 deg"
+      ],
+      "test": "Stratified paired-family one-sided t-test preserving cohort x depth_bin strata variance (Satterthwaite df); unstratified t-test, complete-case, and common-support sensitivities reported alongside.",
+      "validity_and_missingness_rules": {
+        "post_retry_validity_gate_per_cell": ">=95.0% enforced inside H1_PASS (1 schema retry; first-pass & post-retry reported separately; stale/duplicate cache records rejected)",
+        "missing_pair_primary_rule": "Imputed with frozen 90-family Dev-disjoint pre-Confirm separation prior (complete-case & common-support sensitivities reported alongside)",
+        "empty_native_family_rule": "Families with 0 native <20 A pairs in locked 12-pair packet excluded identically across all systems and counted explicitly (realized empty = 0/160)",
+        "coarse_prob_bins_tie_rule": "Circular resultant magnitude < 1e-8 invokes frozen 90-family pre-Confirm separation prior and records explicit abstention=True"
+      }
+    },
+    "secondary_prespecified_arms_confirm32": {
+      "pillar_2_p1b_fixed": "4-arm (intact, masked_seq, fixed_ep_score_perm, rewired_ep_perm) with identical blinded display order across all 4 arms + exact separation matching + 4-fold family-held-out nuisance-adjusted distance/far-Brier audit",
+      "pillar_3_feedback_antiecho": "gpt-6.2-sol on Confirm-32 sharing R1 + materialized SHA-256 32-start banks across solver_only_4x, indep_4x, truthful aggregate-only seq_4round_antiecho, sham_4round, deterministic copy_and_refold, plus echo_replay_control",
+      "pillar_4_oracle_1L_sensitivity": "Explicitly labeled secondary oracle_1.0L dual-solver (FrameGas v3 + TorsionLBFGS) orientation-perturbation sensitivity (exact & 2 A noisy distances; Native, Base, Flat, actual_sol requiring >=95% genuine Sol coverage overall and >=90% per target with any rare missing edge left unmasked obs_ori=False and never prior-imputed, plus 15-90 deg noise ladder)",
+      "historical_and_code_assisted": "gpt-5.6-sol orientation assay on Confirm-32 (3 reps) + P3b code-assisted sequence-to-3D on Confirm-32 (2 models)"
+    },
+    "resolved_api_models_and_budget": {
+      "coprimary": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "historical_secondary": [
+        "gpt-5.6-sol"
+      ],
+      "temperature": 0.0,
+      "seed": 42,
+      "s3_first_pass_calls": 960,
+      "s4_first_pass_calls_itemized": {
+        "pillar2_p1b_4arm_2models": 256,
+        "pillar3_feedback_sol_r2_r4_plus_echo": 320,
+        "historical_gpt56_sol_3reps": 96,
+        "p3b_code_assisted_2models": 64,
+        "pillar4_sol_oracle1L_edges_batched20": 251,
+        "total_s4_first_pass_calls": 987
+      }
+    },
+    "production_power_simulation": {
+      "n_simulations": 10000,
+      "n_realized_families": 160,
+      "realized_strata_counts": {
+        "casp16__non_shallow": 2,
+        "casp16__shallow": 2,
+        "filler_2022_2025__non_shallow": 116,
+        "filler_2022_2025__shallow": 13,
+        "temporal_2026__non_shallow": 23,
+        "temporal_2026__shallow": 4
+      },
+      "pair_missing_rate_simulated": 0.03,
+      "validity_gate_95pct_pass_rate": 0.9999,
+      "planning_assumptions": "Pair-level Bernoulli(3%) missingness with prior imputation + enforced >=95% per-cell validity gate + 50% effect shrinkage toward 0 + 25% family-residual SD inflation + Dev-disjoint 90-family pre-Confirm prior + exact production stratified one-sided t-test at alpha=0.05",
+      "dev24_observed_means_under_90fam_dev_disjoint_prior_deg": {
+        "gpt-6.2-astra__raw_ori_only": -7.347,
+        "gpt-6.2-astra__coarse_prob_bins": -4.036,
+        "gpt-6.2-astra__local_vec_twist": -7.374,
+        "gpt-6.2-sol__raw_ori_only": -4.761,
+        "gpt-6.2-sol__coarse_prob_bins": -4.138,
+        "gpt-6.2-sol__local_vec_twist": -3.337,
+        "GeoOrientNet-Base": 31.58
+      },
+      "planning_alt_means_deg": {
+        "gpt-6.2-astra__raw_ori_only": -3.673,
+        "gpt-6.2-astra__coarse_prob_bins": -2.018,
+        "gpt-6.2-astra__local_vec_twist": -3.687,
+        "gpt-6.2-sol__raw_ori_only": -2.38,
+        "gpt-6.2-sol__coarse_prob_bins": -2.069,
+        "gpt-6.2-sol__local_vec_twist": -1.669,
+        "GeoOrientNet-Base": 15.79
+      },
+      "component_power_alpha_0p05": {
+        "gpt-6.2-astra__raw_ori_only": 1.0,
+        "gpt-6.2-astra__coarse_prob_bins": 0.9995,
+        "gpt-6.2-astra__local_vec_twist": 0.9988,
+        "gpt-6.2-sol__raw_ori_only": 0.9816,
+        "gpt-6.2-sol__coarse_prob_bins": 0.9994,
+        "gpt-6.2-sol__local_vec_twist": 0.9064,
+        "GeoOrientNet-Base": 0.9469
+      },
+      "H1_conjunction_power_with_validity_gate_alpha_0p05": 0.8468
+    },
+    "p2_production_glycine_verification": {
+      "convention": "production_frame_gas_dense (Gly CA for d_cb, Gly virtual CB for orientations)",
+      "results": {
+        "gpt-6.2-astra": {
+          "resolved_model": "gpt-6.2-astra",
+          "passed": 24,
+          "total": 24,
+          "max_d_err_A": 0.0,
+          "max_ang_err_deg": 0.0
+        },
+        "gpt-6.2-sol": {
+          "resolved_model": "gpt-6.2-sol",
+          "passed": 24,
+          "total": 24,
+          "max_d_err_A": 0.0,
+          "max_ang_err_deg": 0.0
+        }
+      }
+    },
+    "artifact_sha256_digests": {
+      "confirm160_manifest_csv": "0c95b325f6785e6dda87754bac60e8fdd678ad192a018a7933280d0b3ceeb213",
+      "confirm160_reserves_csv": "86301f4edd8c9b5ab6514925ab299bf82e48eac60431fb6ca18e7bccc8a8af0e",
+      "confirm160_waterfall_json": "ad21271b2e42131d70225fd96777c48f89cfb37c576315424c2cf74f60e954f7",
+      "confirm160_with_depth_csv": "41080b174e640710754d6e0815a27f64c35b2b232f9644fd82b1f55bae76ba0d",
+      "confirm32_subset_csv": "5d46d396a05e7f931dd63b0cff0d9d2fa749593276b382c2d63500c63bbb7ce5",
+      "confirm160_blind_panels_json": "49261182b6b5d221e8db022faba940ac79a425ad30d99b6e5bd16da87af33430",
+      "confirm160_ground_truth_and_baselines_csv": "f186ffb4946e1abd8a8812425fc1fb51c38938e38059be1ea1cd98689c03285b",
+      "confirm160_esmfold_summary_csv": "cf40f13f93a5ebdc3806d152c11a77781ff5bab0e60216e408e7f2a8316ac161",
+      "frozen_preconfirm_prior_json": "29277ad787b5c55e119590b39b5d4783e39758a64d9b3c2945e11f11070f227d",
+      "matched_comparator_summary_json": "bcca1ce9f0d22c14562d3bf27303a510e0105f9320d4587d70cb56941074f6bb",
+      "p2_prod_glycine_summary_json": "bc69bc625e917e8592d764391b13946894b6f0d14914214c12b18d1287b105f2",
+      "script_s2_power_and_prereg": "9e04ce16c19b8d630b709aaf303def336c4d2b6cc39e0249c8249e8281dadf3f",
+      "script_s3_orientation_assay": "6277b95673a9566322e380146782ace1a9f4bff98f9cbf31b606e7753e7846f2",
+      "script_s4_p1b_fixed": "9cb88e3ccfeded79b4af37c22a4e42c81915382ba6077cb623a8090e2a510b16",
+      "script_s4_feedback_antiecho": "16a9e39501ffd6b0388f964ef91d4d9f3fa29402881c328a24af2bb90af96033",
+      "script_s4_feedback_fold_step": "8009927ac7b00bccb5c947bd2e258a61f339cd7a32eb38ad1f2da445e6cd740c",
+      "script_s4_oracle1L_sensitivity": "a5836d0e24997d6ae1f991c2b34decd0560123f7f6cd9722b5e72aad67b46e80",
+      "script_s4_sol_oracle_edges": "da2a29af1739ea906cbb51f1b12e56d533fa3c425a719c0ff9305a934c9b3324",
+      "script_s4_nuisance_p3b_hist": "d7a2fe32f11d821cfbe813a4de0c3378cf9f761cfb5120af99821420752c8666",
+      "script_s5_primary_analysis": "a683a04c5ac48fadbea68bca2420257c06255f4a7449d9f23a2e0c33c64bd72e",
+      "module_matched_transformer": "2949e1d9acd3a38a23b37a3252df4cf132aa4d60b295c90bc1fc46246335a0a6",
+      "module_frame_gas_dense": "e27748fae1fe0de38ac5f9926582a91d3da5a6815e1e97c8c1976eecaa9bb986",
+      "module_frame_gas_gpu": "6f772c2c43b573943bdfac123382550a568ec145edabf05bcef3c2d10ee5f650",
+      "module_torsion_lbfgs": "5502d5aaa586e3dbcd831c2efadc59fc4e0fd9f7946d98c2604caf54bc9d1a8a",
+      "module_prereg_lock": "40708b801573cc3325d2e951bc062fb49043d22443735ebc1ceba8594739c1c2",
+      "a800_matched_evidence_transformer_best_pt": "b8edf9e4ac2f3b98ea623c412e7ae99ed7da19bf6abdd85f49dd02d59f26fbbf",
+      "a800_geo_orient_base_best_pt": "d074ad002f12ed82bf004bf983138e517647f51b02425e96b5e706939d8419a1"
+    }
+  }
+}

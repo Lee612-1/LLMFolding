@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "target_id": "9JJD_A", "exec_ok": false, "error": "TimeoutExpired(30s)", "sandboxed": true, "valid_pairs": 0, "tokens": 13580, "parsed": {}}
