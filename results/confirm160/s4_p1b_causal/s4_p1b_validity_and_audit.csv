@@ -1,9 +1,0 @@
-model,cond,n_families,first_pass_valid,post_retry_valid,total_pairs,exact_sep_rewired,same_bin_fb_rewired,overlap_rewired,scores_changed
-gpt-6.2-astra,intact,32,384,384,384,0,0,0,0
-gpt-6.2-astra,masked_seq,32,384,384,384,0,0,0,0
-gpt-6.2-astra,fixed_ep_score_perm,32,384,384,384,0,0,0,1156
-gpt-6.2-astra,rewired_ep_perm,32,384,384,384,1280,0,0,0
-gpt-6.2-sol,intact,32,384,384,384,0,0,0,0
-gpt-6.2-sol,masked_seq,32,384,384,384,0,0,0,0
-gpt-6.2-sol,fixed_ep_score_perm,32,384,384,384,0,0,0,1156
-gpt-6.2-sol,rewired_ep_perm,32,384,384,384,1280,0,0,0

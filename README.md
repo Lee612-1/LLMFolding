@@ -1,73 +1,60 @@
-# LLMFolding: Behavioral Attribution for 3D Protein Geometry in Tool-Augmented LLMs
+# The Proposal–Basin Wall: Diagnosing Generation–Verification Asymmetry in Protein Structure Reasoning with LLMs
 
-Code, benchmark manifests, evaluation scripts, 3D folding solvers (`FrameGas v3` and `TorsionLBFGS`), archived outputs, and reproduction tools for evaluating whether tool-augmented large language models perform genuine 3D inter-residue orientation reasoning or rely on surface shortcuts and solver feedback echoing.
+This repository contains the identifier-blinded sandbox harness, evaluation metrics, experiment scripts, control baselines, summary results, and figure-generation code for our diagnostic study of general-purpose reasoning-and-code LLMs (`Claude-Opus-5.5` and `Gemini-4-Neon`) on protein folding, verification, test-time search, and *de novo* design.
 
-## Overview
+## Key Findings Summary
 
-We evaluate 3D inter-residue orientation prediction across a two-tier family-disjoint monomer cohort (**160** single-chain natural proteins for broad capability probing, and a nested **32**-protein diagnostic subset for multi-arm interventions):
-
-1. **Stage 1 — 3D Orientation Probing (`N = 160`):** Evaluates frontier LLM deployments across three output formats (Direct Angles, Quadrant Probabilities, and Local Direction Vectors) against a sequence-blind separation baseline and a byte-matched, decoder-aligned 656K-parameter Transformer, plus matched-recipe 3-seed bidirectional vs. causal attention ablations.
-2. **Stage 2 — Counterfactual Cue Attribution (`N = 32`):** Edits one evidence source at a time (intact, masked sequence, permuted Z-scores, rewired endpoints) under identical blinded coupling order for both orientation and distance prediction against a four-feature linear baseline.
-3. **Stage 3 — Feedback Echoing & Closed-Loop Controls (`N = 32`):** Evaluates identical-wording Round-2 feedback perturbations (unperturbed solver angles, ±15°/±45°/±90° shifts, and wrong-protein solver angles) alongside matched-budget 32-start closed-loop folding controls and dual-solver sparse-contact sensitivity checks.
+| Experiment | Focus | Key Result (Both Model Families) |
+|---|---|---|
+| **Exp. 1** (`study2_anchoring`) | Contact Reconstruction vs. Blind Folding ($N=12$ low-homology 2026 PDB monomers) | Blind folding: `0.220` / `0.257` TM (`13.5–17.1 Å`). Zero-coordinate distance contacts (C5): `0.918` / `0.895` std (`0.944` best-hand) TM, outperforming fixed classical MDS+L-BFGS (`0.815` std / `0.866` best-hand; `12/12` best-hand wins, $p=2.4\times 10^{-4}$). |
+| **Exp. 2** (`study3b_natural_funnel`, `study1_funnel`) | Sequence-Conditioned Verification & Decoy Controls ($N=8$ natural 4-way; $N=16/\sigma$ 3-helix isomers) | Natural 4-way: `7/8, 8/8` ($\sigma_0$) and `8/8, 7/7` ($\sigma_2 \approx 2.0\text{ Å}$; per-cell $p<4\times 10^{-4}$). Sequence-free heuristics drop to `1/8–4/8` at $\sigma_2$; shuffled-sequence controls on the same crystal backbones drop both LLMs to `2/8` (`25.0%` chance; Gemini paired McNemar $p=0.031$). |
+| **Exp. 3** (`study1_funnel`) | Test-Time Generate-and-Verify Search & Same-Pool Selectors ($N=12$ 3-helix bundles, 222 archived candidates) | On the exact same 23 archived pools: Random pool mean `0.529` / `0.560` TM $\to$ LLM self-verification `0.541` / `0.648` TM ($p=0.569, 0.102$ vs. random) $\to$ external $C_\alpha$-ProteinMPNN `0.650` / `0.730` TM (`23/23` correct handedness, $p=0.014, 0.039$ vs. LLM; Oracle best `0.656` / `0.752`). |
+| **Exp. 4** (`study3a_design`) | Analytical Design Complexity & Shared-Reference Round-Trip (18 designs, 18 sequences) | All-$\alpha$ (`0.893` scTM) separates completely from Mixed $\alpha/\beta$ and All-$\beta$ (`0.476` scTM; AUROC = `1.00`, $p=1.1\times 10^{-4}$). Blind round-trip folding degrades on `17/18` sequences against the shared design reference (`0.691 -> 0.407` TM, $p=1.1\times 10^{-5}$). |
 
 ## Repository Structure
 
 ```text
-LLMFolding/
-├── src/llmfold/                  # Core geometry, DCA, matched Transformer, FrameGas v3 & TorsionLBFGS solvers
-├── scripts/                      # Probing, training, counterfactual, perturbation, stats & plotting scripts
-├── data/manifests/               # 160-family & 32-family benchmark manifests and filtering waterfall
-└── results/confirm160/           # Archived benchmark outputs, preregistration lock, matched ablations & raw logs
-    ├── confirm160_preregistration_lock.json
-    ├── confirm160_blind_panels.json
-    ├── confirm160_ground_truth_and_baselines.csv
-    ├── s3_orientation_assay/     # Stage 1 primary 160-family predictions
-    ├── s4_p1b_causal/            # Stage 2 distance counterfactuals
-    ├── s4_p3b_code_assisted/     # Formula-to-code & sandboxed pure-NumPy checks
-    ├── s4_feedback_antiecho/     # Stage 3 matched-budget closed-loop controls
-    ├── s4_oracle1L_sensitivity/  # Dual-solver sparse-contact sensitivity
-    ├── s5_final_analysis/        # Primary confirmatory conjunction & family-level skills
-    └── attribution_suite/        # Q4 decoder alignment, orientation counterfactuals, feedback perturbations,
-                                  # 3-seed matched causal ablations, and raw U2/U3 JSONL logs
+├── lib/
+│   ├── metrics.py                         # Zhang-Skolnick TM-score, Kabsch RMSD, CA-lDDT, geometry audit, handedness
+│   └── sandbox.py                         # Identifier-blinded opaque Python execution sandbox harness
+├── scripts/
+│   ├── study2_anchoring_decoupling.py     # Exp. 1: 6-condition anchoring & zero-coordinate contact ladder
+│   ├── study3b_natural_funnel.py          # Exp. 2a: 4-way natural 2026 monomer fold recognition
+│   ├── study1_funnel_fragility.py         # Exp. 2b & Exp. 3: Synthetic 3-helix isomers & Generate-and-Verify search
+│   ├── study3a_design_roundtrip.py        # Exp. 4: Multi-class backbone design, inverse folding, blind round-trip
+│   ├── control_nonllm_and_artifacts.py    # Non-LLM MDS+L-BFGS baseline, sequence-free decoy heuristics, McNemar tests
+│   ├── control_study3b_shuffled_seq.py    # Exp. 2a shuffled-sequence negative control
+│   ├── analyze_studies_1_2_3b.py          # Statistical summaries & bootstrap CIs (Exps. 1–3)
+│   ├── analyze_all_studies.py             # Combined statistical summary across all experiments
+│   ├── make_fig0_schematic.py             # Figure 1: Proposal–Basin framework & capability matrix
+│   ├── make_figures_1_2_3.py              # Figures 2–4: Exps. 1, 2, and 3
+│   ├── make_fig4_design_roundtrip.py      # Figure 5: Exp. 4 designability & shared-reference round-trip
+│   └── make_fig5_appendix.py              # Appendix Figure 6: lDDT & inverse-folding diagnostics
+├── data/                                  # Benchmark manifest and ESMFold reference summary
+├── results/                               # Archived summary CSVs, control outputs, and CA-ProteinMPNN scores
+└── figures/                               # Pre-generated vector PDF and 300-DPI PNG figures
 ```
 
-## Quick Reproduction
+## Quickstart: Reproducing All Figures and Tables
 
-Install dependencies:
+No API keys are required to regenerate all figures and summary tables from the archived CSV/JSON outputs:
 
 ```bash
 pip install -r requirements.txt
-export PYTHONPATH="$(pwd)/src:$PYTHONPATH"
+
+python3 scripts/make_fig0_schematic.py
+python3 scripts/make_figures_1_2_3.py
+python3 scripts/make_fig4_design_roundtrip.py
+python3 scripts/make_fig5_appendix.py
 ```
 
-Reproduce all paired statistics, bootstrap CIs, permutation tests, Holm adjustments, and matched-ablation contrasts directly from archived outputs (CPU-only, ~10 seconds):
+## Re-Running LLM Sandbox Experiments (Optional)
+
+To re-run live LLM sandbox evaluations, provide your API credentials via environment variables (never commit keys):
 
 ```bash
-python3 scripts/run_attribution_stats.py
-python3 scripts/reproduce_benchmark_tables.py
-python3 scripts/analyze_pillar4_results.py
+export CLAUDE_API_KEY="..."
+export GEMINI_API_KEY="..."
 ```
 
-## Re-Running Live API or GPU Experiments
-
-To re-run live LLM intervention suites (requires an OpenAI-compatible API endpoint):
-
-```bash
-export OPENAI_API_KEY="your-api-key"
-export OPENAI_BASE_URL="https://api.openai.com/v1"
-
-# Stage 2 orientation counterfactuals (32 proteins x 4 arms)
-python3 scripts/run_ori_counterfactuals.py
-
-# Stage 3 identical-wording feedback perturbation suite (32 proteins x 5 arms)
-python3 scripts/run_feedback_perturb.py
-```
-
-To re-train the 656K Matched-Evidence Transformer and matched-recipe 3-seed causal/bidirectional ablations on GPU (requires PyTorch with CUDA and pre-built `train_base` packet cache):
-
-```bash
-export LLMFOLD_ROOT="$(pwd)"
-python3 scripts/a800_matched_causal_ablation.py --jobs bidir_full:42,causal_full:42
-```
-
-Reference implementations of the 3D coordinate solvers (`FrameGas v3` and `TorsionLBFGS`) and the closed-loop evaluation harness live in `src/llmfold/trifold/frame_gas_gpu.py`, `src/llmfold/trifold/frame_gas_dense.py`, `src/llmfold/trifold/torsion_lbfgs_solver.py`, and `scripts/run_confirm32_s4_feedback_antiecho.py`.
+See `lib/sandbox.py` for the identifier-blinded temporary-directory execution harness and two-step `<DONE>`/JSON verification gate.

@@ -1,7 +1,0 @@
-model,representation,n_families,first_pass_valid,post_retry_valid,total_pairs,first_pass_rate,post_retry_rate,total_tokens
-gpt-6.2-astra,raw_ori_only,160,1884,1920,1920,0.9812,1.0,1448771
-gpt-6.2-astra,coarse_prob_bins,160,1919,1920,1920,0.9995,1.0,1427562
-gpt-6.2-astra,local_vec_twist,160,1786,1860,1920,0.9302,0.9688,1651876
-gpt-6.2-sol,raw_ori_only,160,1848,1896,1920,0.9625,0.9875,1385594
-gpt-6.2-sol,coarse_prob_bins,160,1920,1920,1920,1.0,1.0,1529351
-gpt-6.2-sol,local_vec_twist,160,1763,1848,1920,0.9182,0.9625,1501708

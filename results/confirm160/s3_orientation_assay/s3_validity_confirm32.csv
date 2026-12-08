@@ -1,4 +1,0 @@
-model,representation,n_families,first_pass_valid,post_retry_valid,total_pairs,first_pass_rate,post_retry_rate,total_tokens
-gpt-5.6-sol,raw_ori_only,32,384,384,384,1.0,1.0,332775
-gpt-5.6-sol,coarse_prob_bins,32,384,384,384,1.0,1.0,746631
-gpt-5.6-sol,local_vec_twist,32,384,384,384,1.0,1.0,410162

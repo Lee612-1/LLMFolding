@@ -1,0 +1,17 @@
+model,target_id,L,native_letter,pred_top1,ok,done_match,picked_native,turns
+claude-opus-5-5,28OJ_A,87,A,D,True,True,False,2
+claude-opus-5-5,31KJ_A,96,B,A,True,True,False,2
+claude-opus-5-5,9U8N_A,96,C,C,True,True,True,2
+claude-opus-5-5,9NWG_A,99,D,A,True,True,False,2
+claude-opus-5-5,21WR_A,121,A,D,True,True,False,2
+claude-opus-5-5,10UV_A,137,B,B,True,True,True,2
+claude-opus-5-5,9R6V_A,139,C,D,True,True,False,2
+claude-opus-5-5,9ZR2_A,142,D,C,True,True,False,2
+gemini-4-neon,28OJ_A,87,A,A,True,True,True,6
+gemini-4-neon,31KJ_A,96,B,A,True,True,False,5
+gemini-4-neon,9U8N_A,96,C,C,True,True,True,2
+gemini-4-neon,9NWG_A,99,D,A,True,True,False,6
+gemini-4-neon,21WR_A,121,A,D,True,True,False,6
+gemini-4-neon,10UV_A,137,B,D,True,True,False,6
+gemini-4-neon,9R6V_A,139,C,B,True,True,False,6
+gemini-4-neon,9ZR2_A,142,D,C,True,True,False,5
