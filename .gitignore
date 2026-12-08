@@ -3,7 +3,6 @@ __pycache__/
 *$py.class
 .DS_Store
 .env
-.env.*
 *.pt
 *.pth
 *.ckpt
@@ -17,4 +16,4 @@ __pycache__/
 *.fdb_latexmk
 .pytest_cache/
 hf_cache/
-logs/
+page_previews/

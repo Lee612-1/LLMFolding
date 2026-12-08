@@ -1,0 +1,35 @@
+{
+  "launched_utc": "2026-12-05T18:31:42Z",
+  "remote_host": "A800-SXM4-80GB",
+  "remote_pid": 1786448,
+  "workers": 6,
+  "command": "OMP_NUM_THREADS=1 PYTHONPATH=src python3 -u scripts/a800_s4_oracle1L_sharded_runner.py --confirm-prereg-sha256 2ea4e752fd9a7c26f1fed11d21e5aaf501691ab3d0cd730dd19475e79f577f41 --sol-edges-json results/confirm160/s4_oracle1L_sensitivity/confirm32_sol_oracle1L_preds.json --n-starts 8 --workers 6",
+  "locked_driver_sha256": "a5836d0e24997d6ae1f991c2b34decd0560123f7f6cd9722b5e72aad67b46e80",
+  "sharded_launcher_sha256": "f8975e79494d4920af0c6af9be7e6b3275ab3acfffe0892ada569737d1797090",
+  "extra_sensitivities_script_sha256": "1cd47bbd38da175614e4a245ca162d8ece7daf9eef6ef21621a01362fd8b70c9",
+  "sol_edges_repaired_sha256": "399fff997a1bb2896dd7b8f444b5f29e5795efec8c78e430e793a2822f1cd8a3",
+  "sol_edges_keep526_sha256": "94505f1550da63003e13d7b3433456832774acb401bf9f605867129d35a31b2b",
+  "sol_edges_chunk20_audit_sha256": "0ae193df1f07a9e171e3e64e1c2800a97b81ea23e1145c75cb1cbca1a95bb9bb",
+  "prereg_lock_v6_preimage_sha256": "2ea4e752fd9a7c26f1fed11d21e5aaf501691ab3d0cd730dd19475e79f577f41",
+  "framegas_starts": 8,
+  "torsion_starts": 4,
+  "torsion_max_evals": 600,
+  "exact_dist_sigma_A": 0.85,
+  "noisy_dist_sigma_A": 1.5,
+  "noisy_dist_clip_A": [
+    2.5,
+    19.5
+  ],
+  "ori_kernel_sigmas_rad": {
+    "omega": 0.65,
+    "theta": 0.65,
+    "phi": 0.55
+  },
+  "local_base_sep_range": [
+    1,
+    5
+  ],
+  "offgraph_far_p_thresh": 0.85,
+  "total_rows": 640,
+  "total_solver_outcomes": 1280
+}

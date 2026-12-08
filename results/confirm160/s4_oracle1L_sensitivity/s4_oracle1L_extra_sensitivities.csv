@@ -1,0 +1,15 @@
+sensitivity,target_id,dist_mode,ori_mode,fg_top1_tm,fg_failed_starts,fg_all_failed,tor_top1_tm,tor_failed_starts,tor_all_failed
+keep526,8B8F_A,exact,actual_sol,0.2537,0,False,0.2171,0,False
+keep526,8B8F_A,noisy_2A,actual_sol,0.255,0,False,0.2521,0,False
+keep526,9L5M_A,exact,actual_sol,0.2333,0,False,0.2514,0,False
+keep526,9L5M_A,noisy_2A,actual_sol,0.25,0,False,0.318,0,False
+keep526,9FGP_A,exact,actual_sol,0.496,0,False,0.3105,0,False
+keep526,9FGP_A,noisy_2A,actual_sol,0.4684,0,False,0.2352,0,False
+keep526,8JC6_A,exact,actual_sol,0.2362,0,False,0.272,0,False
+keep526,8JC6_A,noisy_2A,actual_sol,0.2377,0,False,0.2393,0,False
+common_mask_9SI4,9SI4_A,exact,native,0.7901,0,False,0.3506,0,False
+common_mask_9SI4,9SI4_A,exact,base,0.6925,0,False,0.2521,0,False
+common_mask_9SI4,9SI4_A,exact,flat,0.6816,0,False,0.2484,0,False
+common_mask_9SI4,9SI4_A,noisy_2A,native,0.7888,0,False,0.2509,0,False
+common_mask_9SI4,9SI4_A,noisy_2A,base,0.745,0,False,0.2363,0,False
+common_mask_9SI4,9SI4_A,noisy_2A,flat,0.732,0,False,0.2954,0,False

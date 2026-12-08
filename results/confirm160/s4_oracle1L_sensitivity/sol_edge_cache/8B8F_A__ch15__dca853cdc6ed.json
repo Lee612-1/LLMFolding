@@ -1,0 +1,1 @@
+{"target_id": "8B8F_A", "chunk_idx": 15, "n_req": 1, "n_valid_sol": 1, "n_prior_fallback": 0, "tokens": 20329, "parsed": {"14_148": {"omega_deg": 174.2, "theta_ij_deg": -132.6, "theta_ji_deg": 138.1, "phi_ij_deg": 78.4, "phi_ji_deg": 102.7, "source": "sol", "prior_fallback": false}}}

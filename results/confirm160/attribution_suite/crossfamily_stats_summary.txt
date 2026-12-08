@@ -1,0 +1,58 @@
+===== CONFIRM-32 STAGE 1: ALL 4 FRONTIER MODELS + 656K COMPARATOR =====
+Locked 656K Q4  (Confirm-32): th_skill = +2.96 [-4.37, +10.29], prior_MAE = 81.81
+Locked 656K Fine(Confirm-32): th_skill = +2.88 [-4.51, +10.27]
+  gpt-6.2-astra    | raw_ori_only      | skill= -7.71 [-14.80,  -0.61] | vs 656K=-10.58 [-18.19,  -2.98] p=7.932e-03
+  gpt-6.2-astra    | coarse_prob_bins  | skill= -6.72 [-10.67,  -2.76] | vs 656K= -9.68 [-16.03,  -3.32] p=4.034e-03
+  gpt-6.2-astra    | local_vec_twist   | skill= -8.38 [-15.43,  -1.32] | vs 656K=-11.25 [-19.20,  -3.31] p=6.966e-03
+  gpt-6.2-sol      | raw_ori_only      | skill= -7.38 [-13.37,  -1.40] | vs 656K=-10.26 [-18.23,  -2.29] p=1.334e-02
+  gpt-6.2-sol      | coarse_prob_bins  | skill= -6.34 [-10.85,  -1.84] | vs 656K= -9.30 [-16.96,  -1.65] p=1.884e-02
+  gpt-6.2-sol      | local_vec_twist   | skill= -6.02 [-11.83,  -0.20] | vs 656K= -8.89 [-15.65,  -2.13] p=1.160e-02
+  claude-opus-5-5  | raw_ori_only      | skill= -4.04 [-10.09,  +2.01] (p0=1.834e-01) | vs 656K= -6.91 [-13.87,  +0.05] p=5.142e-02 | om= -6.95 ph= -3.40
+  claude-opus-5-5  | coarse_prob_bins  | skill= -3.65 [ -9.36,  +2.06] (p0=2.022e-01) | vs 656K= -6.61 [-14.60,  +1.39] p=1.019e-01 | om=-10.49 ph= -1.15 | q4_acc=30.9%
+  claude-opus-5-5  | local_vec_twist   | skill= -9.64 [-16.20,  -3.08] (p0=5.316e-03) | vs 656K=-12.52 [-19.77,  -5.27] p=1.350e-03 | om=-10.04 ph= -2.72
+  gemini-4-neon    | raw_ori_only      | skill= -5.87 [-13.34,  +1.60] (p0=1.189e-01) | vs 656K= -8.75 [-14.76,  -2.73] p=5.755e-03 | om= -3.52 ph= -2.35
+  gemini-4-neon    | coarse_prob_bins  | skill= -4.68 [ -9.54,  +0.19] (p0=5.906e-02) | vs 656K= -7.63 [-14.79,  -0.48] p=3.721e-02 | om= +2.84 ph= -1.14 | q4_acc=26.4%
+  gemini-4-neon    | local_vec_twist   | skill= -6.17 [-12.71,  +0.38] (p0=6.384e-02) | vs 656K= -9.04 [-15.89,  -2.19] p=1.136e-02 | om= -4.16 ph= -5.89
+
+===== CONFIRM-32 STAGE 2: ALL 4 FRONTIER MODELS + 656K COMPARATOR =====
+  656K Comparator | intact=78.85 -> mask=93.59 | delta=+14.74 [+9.22, +20.26] p=5.961e-06
+  gpt-6.2-astra    | intact=93.07
+    masked_seq          : MAE=83.15 delta=-9.92 [-15.54,-4.30] p=1.090e-03 p_Holm=3.271e-03 | 656K-LLM=+24.66 [+16.13,+33.19] p=1.648e-06
+    fixed_ep_score_perm : MAE=91.07 delta=-2.00 [-6.62,+2.62] p=3.832e-01 p_Holm=3.832e-01
+    rewired_ep_perm     : MAE=86.90 delta=-6.17 [-11.48,-0.85] p=2.434e-02 p_Holm=4.868e-02
+  gpt-6.2-sol      | intact=85.83
+    masked_seq          : MAE=81.81 delta=-4.03 [-8.47,+0.41] p=7.403e-02 p_Holm=2.221e-01 | 656K-LLM=+18.77 [+11.16,+26.37] p=1.955e-05
+    fixed_ep_score_perm : MAE=83.83 delta=-2.00 [-5.96,+1.96] p=3.107e-01 p_Holm=6.214e-01
+    rewired_ep_perm     : MAE=85.15 delta=-0.69 [-4.77,+3.40] p=7.342e-01 p_Holm=7.342e-01
+  claude-opus-5-5  | intact=86.04
+    masked_seq          : MAE=88.15 delta=+2.11 [-2.48,+6.69] p=3.560e-01 p_Holm=7.120e-01 | 656K-LLM=+12.63 [+5.02,+20.24] p=1.941e-03 | fb_free=+1.23 (656K-LLM=+13.51 p=4.741e-04) | NLL:1.4091->1.4010 | abs:74->52/620
+    fixed_ep_score_perm : MAE=86.09 delta=+0.06 [-4.61,+4.72] p=9.808e-01 p_Holm=9.808e-01
+    rewired_ep_perm     : MAE=88.49 delta=+2.45 [-0.80,+5.70] p=1.344e-01 p_Holm=4.032e-01
+  gemini-4-neon    | intact=90.10
+    masked_seq          : MAE=86.98 delta=-3.12 [-8.03,+1.80] p=2.053e-01 p_Holm=6.158e-01 | 656K-LLM=+17.86 [+11.59,+24.12] p=2.086e-06 | fb_free=-1.24 (656K-LLM=+15.99 p=1.676e-06) | NLL:1.3946->1.3888 | abs:134->264/620
+    fixed_ep_score_perm : MAE=87.89 delta=-2.21 [-6.82,+2.41] p=3.370e-01 p_Holm=6.739e-01
+    rewired_ep_perm     : MAE=89.44 delta=-0.66 [-4.47,+3.16] p=7.278e-01 p_Holm=7.278e-01
+
+===== CONFIRM-32 STAGE 3: ALL 3 FRONTIER FAMILIES + SKEPTICAL CONTROL =====
+  gpt-6.2-sol      | unperturbed_solver     | copy<=0.5= 61.1% (100%:19/32, 0%: 4/32) | |R2-d|= 5.79 | R2_GT=53.76 (R1:89.19)
+  gpt-6.2-sol      | wrong_target_solver    | copy<=0.5= 65.1% (100%:19/32, 0%: 9/32) | |R2-d|= 3.78 | R2_GT=89.46 (R1:89.19)
+  claude-opus-5-5  | unperturbed_solver     | copy<=0.5=  1.3% (exact=  0.3%, 100%: 0/32, 0%:24/32) | |R2-d|=21.31 (R1:89.48) | R2_GT=59.81 (R1:85.84)
+  claude-opus-5-5  | wrong_target_solver    | copy<=0.5=  2.1% (exact=  0.3%, 100%: 0/32, 0%:23/32) | |R2-d|=28.78 (R1:90.93) | R2_GT=88.87 (R1:85.84)
+  claude-opus-5-5  | skeptical_true_solver  | copy<=0.5= 63.3% (exact= 63.2%, 100%:17/32, 0%: 9/32) | |R2-d|=21.71 (R1:89.48) | R2_GT=61.92 (R1:85.84)
+  claude-opus-5-5  | skeptical_wrong_solver | copy<=0.5= 58.2% (exact= 57.3%, 100%:16/32, 0%:10/32) | |R2-d|=33.51 (R1:90.93) | R2_GT=87.71 (R1:85.84)
+    [claude-opus-5-5] Std Wrong-True GT MAE     :  +29.06 [ +21.33,  +36.80] p=1.218e-08
+    [claude-opus-5-5] Std Wrong-True copy(pp)   :   +0.78 [  -1.07,   +2.63] p=3.950e-01
+    [claude-opus-5-5] Std Wrong-True |R2-d|     :   +7.47 [  -0.32,  +15.26] p=5.965e-02
+    [claude-opus-5-5] Skep Wrong-True GT MAE    :  +25.78 [ +17.15,  +34.41] p=9.381e-07
+    [claude-opus-5-5] Skep Wrong-True copy(pp)  :   -5.08 [ -27.55,  +17.39] p=6.481e-01
+    [claude-opus-5-5] Skep Wrong-True |R2-d|    :  +11.81 [  -8.37,  +31.98] p=2.418e-01
+  gemini-4-neon    | unperturbed_solver     | copy<=0.5= 43.5% (exact= 15.5%, 100%: 6/32, 0%: 6/32) | |R2-d|= 1.55 (R1:88.41) | R2_GT=52.56 (R1:87.68)
+  gemini-4-neon    | wrong_target_solver    | copy<=0.5= 43.6% (exact= 15.2%, 100%: 7/32, 0%: 5/32) | |R2-d|= 3.06 (R1:90.31) | R2_GT=89.43 (R1:87.68)
+  gemini-4-neon    | skeptical_true_solver  | copy<=0.5= 93.8% (exact= 93.8%, 100%:30/32, 0%: 2/32) | |R2-d|= 5.43 (R1:88.41) | R2_GT=53.94 (R1:87.68)
+  gemini-4-neon    | skeptical_wrong_solver | copy<=0.5= 71.9% (exact= 71.9%, 100%:23/32, 0%: 9/32) | |R2-d|=26.69 (R1:90.31) | R2_GT=86.41 (R1:87.68)
+    [gemini-4-neon] Std Wrong-True GT MAE     :  +36.88 [ +27.76,  +45.99] p=2.541e-09
+    [gemini-4-neon] Std Wrong-True copy(pp)   :   +0.13 [ -19.83,  +20.09] p=9.895e-01
+    [gemini-4-neon] Std Wrong-True |R2-d|     :   +1.51 [  -2.24,   +5.26] p=4.169e-01
+    [gemini-4-neon] Skep Wrong-True GT MAE    :  +32.46 [ +24.14,  +40.79] p=5.621e-09
+    [gemini-4-neon] Skep Wrong-True copy(pp)  :  -21.88 [ -41.80,   -1.95] p=3.247e-02
+    [gemini-4-neon] Skep Wrong-True |R2-d|    :  +21.26 [  +2.62,  +39.90] p=2.672e-02

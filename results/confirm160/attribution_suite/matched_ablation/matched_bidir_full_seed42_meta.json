@@ -1,0 +1,36 @@
+{
+  "run_id": "bidir_full_seed42",
+  "variant": "bidir_full",
+  "seed": 42,
+  "n_params": 656452,
+  "recipe": {
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "epochs": 60,
+    "grad_accum": 4,
+    "clip_grad": 2.0,
+    "loss_weights": {
+      "theta": 1.0,
+      "omega": 1.0,
+      "phi": 0.75
+    },
+    "val_rule": "ep==1 or ep%5==0 or ep==60; 0.5*(val_full+val_sseq)",
+    "train_ids_sha256": "e639cf372005b65fdf5eba7f32cb26fcaf8a3d26c838be49d531498ec7951a81",
+    "val_ids_sha256": "abbd6693a5531bb5628c202a8c5717e5530aac70628bfc03c46db081878bf0a6"
+  },
+  "best_epoch": 55,
+  "val_theta_mae_full_deg": 72.2152,
+  "val_theta_mae_sseq_deg": 72.1354,
+  "val_theta_mae_comb_deg": 72.1753,
+  "elapsed_sec": 706.7,
+  "confirm160": {
+    "q4_cmean_th_skill": 4.4234,
+    "q4_mae_th_skill": 2.9886,
+    "fine_th_skill": 4.215,
+    "q4_cmean_om_skill": 7.1377,
+    "fine_om_skill": 7.5448,
+    "p3_mean_ph_skill": -0.0503,
+    "fine_ph_skill": -0.2912,
+    "q4_acc": 0.3008
+  }
+}

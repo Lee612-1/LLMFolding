@@ -1,0 +1,80 @@
+=== 1. Direct Paired LLM vs 656K Matched-Evidence Comparator (Confirm-160, N=160) ===
+  Comparator: fine=+4.858 | Q4-cmean=+4.986 | Q4-MAE=+3.230 | Q4-LL=1.3934 | Q4-acc=31.38%
+  gpt-6.2-astra__raw_ori_only__th_skill      vs fine-bin: -8.69 [-11.69, -5.70] (boot [-11.69, -5.75], p=4.914e-08)
+  gpt-6.2-astra__coarse_prob_bins__th_skill  vs Q4-cmean: -9.68 [-12.45, -6.90] (boot [-12.36, -6.92], p=1.269e-10)
+  gpt-6.2-astra__local_vec_twist__th_skill   vs fine-bin: -9.34 [-12.36, -6.33] (boot [-12.34, -6.31], p=7.006e-09)
+  gpt-6.2-sol__raw_ori_only__th_skill        vs fine-bin: -8.93 [-12.04, -5.81] (boot [-12.04, -5.80], p=7.104e-08)
+  gpt-6.2-sol__coarse_prob_bins__th_skill    vs Q4-cmean: -9.35 [-12.45, -6.25] (boot [-12.34, -6.30], p=1.619e-08)
+  gpt-6.2-sol__local_vec_twist__th_skill     vs fine-bin: -10.66 [-13.67, -7.66] (boot [-13.59, -7.67], p=6.177e-11)
+
+=== 1b. Controlled 656K Architecture (Causal vs Bidirectional) & Input Ablations (N=160) ===
+  causal_full      | fine=+2.71 [-0.42,+5.83] (dFull=-2.15 [-4.17,-0.13], p=0.03671) | Q4c=+2.67 (dFull=-2.31, p=0.02724) | om=+0.47 (dFull=-4.15, p=0.01002)
+  bidir_seq_only   | fine=+2.18 [-1.06,+5.42] (dFull=-2.68 [-4.34,-1.01], p=0.001798) | Q4c=+2.21 (dFull=-2.77, p=0.001456) | om=+0.81 (dFull=-3.81, p=0.01896)
+  bidir_sep_only   | fine=-8.79 [-12.77,-4.82] (dFull=-13.65 [-16.67,-10.62], p=1.125e-15) | Q4c=-8.79 (dFull=-13.78, p=7.041e-16) | om=+1.10 (dFull=-3.52, p=0.0975)
+
+=== 1c. Strictly Matched-Recipe 656K Ablations (Same Trainer/Loss/Opt/Val-Rule, N=160) ===
+  Seed 42 | Bidir Q4=+4.42 (fine=+4.22, omQ4=+7.14, omF=+7.54, phP3=-0.05) vs Causal Q4=+2.45 (fine=+2.41, omQ4=+0.32, omF=+0.76, phP3=-0.32)
+           | Causal-Bidir: dQ4_th=-1.97 [-3.89,-0.05] (p=0.04426, p_perm=0.04645) | dFine_th=-1.80 (p=0.06811) | dQ4_om=-6.82 (p=0.0004231) | dFine_om=-6.79 (p=0.0005194)
+  Seed 43 | Bidir Q4=-2.47 (fine=-2.38, omQ4=-1.08, omF=-2.18, phP3=-0.22) vs Causal Q4=-0.24 (fine=-0.44, omQ4=-1.86, omF=-1.53, phP3=-0.07)
+           | Causal-Bidir: dQ4_th=+2.23 [+0.42,+4.04] (p=0.0161, p_perm=0.0162) | dFine_th=+1.94 (p=0.03655) | dQ4_om=-0.78 (p=0.4517) | dFine_om=+0.66 (p=0.5197)
+  Seed 44 | Bidir Q4=+1.14 (fine=+0.99, omQ4=+1.64, omF=+1.90, phP3=+0.11) vs Causal Q4=+3.31 (fine=+3.39, omQ4=+0.07, omF=+0.37, phP3=+0.17)
+           | Causal-Bidir: dQ4_th=+2.18 [+0.55,+3.81] (p=0.009155, p_perm=0.0085) | dFine_th=+2.41 (p=0.004351) | dQ4_om=-1.57 (p=0.2656) | dFine_om=-1.53 (p=0.2889)
+  3-Seed Mean | Bidir Q4=+1.03 [-1.75,+3.81] (omQ4=+2.57, omF=+2.42, phP3=-0.05) vs Causal Q4=+1.84 [-1.09,+4.77] (omQ4=-0.49, omF=-0.13, phP3=-0.07)
+              | 3-Seed Causal-Bidir: dQ4_th=+0.81 [-0.22,+1.85] (p=0.1234, p_perm=0.1256) | dFine_th=+0.85 (p=0.09989) | dQ4_om=-3.06 (p=0.002012) | dFine_om=-2.55 (p=0.005217)
+  Matched bidir_seq_only  (s42) | Q4=+2.87 [-0.13,+5.88] (p_vs0=0.06106; dBidir42=-1.55 [-3.15,+0.05], p=0.05733) | omQ4=+5.21 (omF=+5.35, dBidir42_omQ4=-1.93, p=0.2338) | phP3=-0.63
+  Matched bidir_sep_only  (s42) | Q4=-8.88 [-12.57,-5.20] (p_vs0=4.403e-06; dBidir42=-13.31 [-16.03,-10.59], p=1.163e-17) | omQ4=-0.31 (omF=+0.07, dBidir42_omQ4=-7.45, p=0.0002595) | phP3=-0.76
+
+=== 2. Pair-Pool Stratified Breakdown on Confirm-160 (Random vs DCA vs Predictor-Enriched) ===
+  pool=random | n_fam=151, n_pairs=345 | Prior=92.61 | Base=+36.19 | Comp=+18.29 | astra_raw=+0.96, sol_raw=-0.89, astra_q4=+3.60, sol_q4=+2.13, astra_vec=+8.36, sol_vec=+7.16
+  pool=dca    | n_fam=157, n_pairs=558 | Prior=77.83 | Base=+25.89 | Comp=-0.31 | astra_raw=-6.98, sol_raw=-7.82, astra_q4=-8.55, sol_q4=-11.54, astra_vec=-10.73, sol_vec=-11.34
+  pool=base   | n_fam=159, n_pairs=626 | Prior=85.50 | Base=+33.09 | Comp=+4.34 | astra_raw=-3.50, sol_raw=-1.63, astra_q4=-4.88, sol_q4=-1.91, astra_vec=-3.42, sol_vec=-6.46
+
+=== 3. Study 2 Orientation Counterfactuals (Confirm-32, Q4-aligned, Holm-adjusted) ===
+  Transformer Q4-cmean: intact=78.85 | masked=93.59 | perm=78.81 | rewired=78.84
+    Transformer masked_seq           - intact: +14.74 [+9.22,+20.26] (boot [+10.22,+19.44], p_t=5.961e-06, p_perm=5e-05, p_holm=1.788e-05)
+    Transformer fixed_ep_score_perm  - intact: -0.04 [-0.17,+0.09] (boot [-0.17,+0.06], p_t=0.5087, p_perm=0.5688, p_holm=1)
+    Transformer rewired_ep_perm      - intact: -0.01 [-0.48,+0.45] (boot [-0.49,+0.33], p_t=0.9586, p_perm=0.973, p_holm=1)
+  gpt-6.2-astra  Q4-cmean: intact=93.07 | masked=83.15 | perm=91.07 | rewired=86.90
+  gpt-6.2-sol    Q4-cmean: intact=85.83 | masked=81.81 | perm=83.83 | rewired=85.15
+    gpt-6.2-astra  masked_seq           - intact: -9.92 [-15.54,-4.30] (boot [-14.23,-5.42], p_t=0.00109, p_perm=0.0016, p_holm=0.006542)
+    gpt-6.2-astra  fixed_ep_score_perm  - intact: -2.00 [-6.62,+2.62] (boot [-5.83,+1.59], p_t=0.3832, p_perm=0.3864, p_holm=0.9321)
+    gpt-6.2-astra  rewired_ep_perm      - intact: -6.17 [-11.48,-0.85] (boot [-10.93,-1.36], p_t=0.02434, p_perm=0.0253, p_holm=0.1217)
+    gpt-6.2-sol    masked_seq           - intact: -4.03 [-8.47,+0.41] (boot [-8.21,-0.41], p_t=0.07403, p_perm=0.0731, p_holm=0.2961)
+    gpt-6.2-sol    fixed_ep_score_perm  - intact: -2.00 [-5.96,+1.96] (boot [-5.20,+1.23], p_t=0.3107, p_perm=0.3077, p_holm=0.9321)
+    gpt-6.2-sol    rewired_ep_perm      - intact: -0.69 [-4.77,+3.40] (boot [-4.56,+2.96], p_t=0.7342, p_perm=0.7447, p_holm=0.9321)
+    Diff-in-Perturbation (Transf vs gpt-6.2-astra) masked_seq: +24.66 [+16.13,+33.19] (p_t=1.648e-06, p_perm=5e-05)
+    Diff-in-Perturbation (Transf vs gpt-6.2-sol) masked_seq: +18.77 [+11.16,+26.37] (p_t=1.955e-05, p_perm=5e-05)
+
+=== 3b. Direct Paired Distance: Intact LLM vs Displayed-Z Linear Baseline (Confirm-32) ===
+  gpt-6.2-astra  intact (4.714 A) - dispZ_linear (3.482 A): +1.233 [+0.446,+2.019] (boot [+0.567,+1.932], p_t=0.003187, p_perm=0.0035)
+  gpt-6.2-sol    intact (4.101 A) - dispZ_linear (3.482 A): +0.619 [-0.022,+1.260] (boot [+0.070,+1.207], p_t=0.05793, p_perm=0.0564)
+
+=== 4. Study 3 Identical-Wording Feedback Perturbation Suite (Confirm-32, Holm-adjusted) ===
+  R1 baseline GT MAE = 89.19 deg
+  unperturbed_solver   | copy=61.07% [46.22,75.65] (100%:19, 0%: 4) | |R2-disp|= 5.79 [ 3.16, 8.67] | disp_GT=52.60 | R2_GT=53.76 [48.51,58.99]
+  noise_15deg          | copy=42.32% [27.21,57.68] (100%:12, 0%: 7) | |R2-disp|= 7.80 [ 5.02,10.76] | disp_GT=55.19 | R2_GT=56.74 [51.98,61.57]
+  noise_45deg          | copy=13.67% [10.03,20.18] (100%: 4, 0%:20) | |R2-disp|=31.19 [25.87,36.71] | disp_GT=63.32 | R2_GT=70.06 [66.46,73.61]
+  noise_90deg          | copy= 0.81% [ 0.40, 1.34] (100%: 0, 0%:25) | |R2-disp|=79.16 [73.77,84.36] | disp_GT=90.22 | R2_GT=89.04 [85.23,92.83]
+  wrong_target_solver  | copy=65.10% [51.30,78.39] (100%:19, 0%: 9) | |R2-disp|= 3.78 [ 2.20, 5.42] | disp_GT=89.74 | R2_GT=89.46 [85.81,93.12]
+  -- Paired vs unperturbed_solver (|R2-disp|) --
+    noise_15deg          - unpert:   +2.01 [  -1.82,  +5.84] (boot [  -1.11,  +5.17], p_t=0.2921, p_perm=0.2949, p_holm=0.4136)
+    noise_45deg          - unpert:  +25.40 [ +19.28, +31.52] (boot [ +20.57, +30.33], p_t=1.455e-09, p_perm=5e-05, p_holm=4.365e-09)
+    noise_90deg          - unpert:  +73.19 [ +65.68, +80.70] (boot [ +66.59, +79.55], p_t=7.759e-19, p_perm=5e-05, p_holm=3.103e-18)
+    wrong_target_solver  - unpert:   -2.01 [  -5.19,  +1.17] (boot [  -5.02,  +0.86], p_t=0.2068, p_perm=0.2096, p_holm=0.4136)
+  -- Paired vs unperturbed_solver (R2_GT_MAE) --
+    noise_15deg          - unpert:   +2.98 [  +1.38,  +4.58] (boot [  +1.58,  +4.36], p_t=0.0006395, p_perm=0.0006, p_holm=0.0006395)
+    noise_45deg          - unpert:  +16.30 [ +10.66, +21.94] (boot [ +12.05, +20.75], p_t=1.639e-06, p_perm=5e-05, p_holm=3.279e-06)
+    noise_90deg          - unpert:  +35.27 [ +26.69, +43.86] (boot [ +28.68, +41.96], p_t=1.813e-09, p_perm=5e-05, p_holm=7.253e-09)
+    wrong_target_solver  - unpert:  +35.70 [ +26.80, +44.60] (boot [ +28.92, +42.84], p_t=3.092e-09, p_perm=5e-05, p_holm=9.275e-09)
+  -- Paired vs unperturbed_solver (copy_pct) --
+    noise_15deg          - unpert:  -18.75 [ -41.06,  +3.56] (boot [ -36.72,  -0.26], p_t=0.09656, p_perm=0.0929, p_holm=0.1931)
+    noise_45deg          - unpert:  -47.40 [ -65.08, -29.72] (boot [ -62.24, -32.42], p_t=5.617e-06, p_perm=5e-05, p_holm=1.685e-05)
+    noise_90deg          - unpert:  -59.01 [ -76.64, -41.37] (boot [ -73.79, -43.95], p_t=1.395e-07, p_perm=5e-05, p_holm=5.58e-07)
+    wrong_target_solver  - unpert:   +4.04 [ -16.32, +24.39] (boot [ -13.15, +21.09], p_t=0.6887, p_perm=0.7039, p_holm=0.6887)
+
+=== 5. Study 3 Closed-Loop 12-Pair Native Oracle Control (Confirm-32, 32 starts) ===
+  base_only_32=0.4370 | solver_only_4x=0.4418 | anti_echo=0.4399 | native_12pair_32=0.4388
+  native12 - base_only        : +0.0017 [-0.0032, +0.0067] (boot [-0.0025, +0.0067], p_t=0.48, p_perm=0.5034)
+  native12 - solver_only_4x   : -0.0030 [-0.0069, +0.0009] (boot [-0.0061, -0.0000], p_t=0.1255, p_perm=0.1246)
+  native12 - anti_echo        : -0.0011 [-0.0058, +0.0035] (boot [-0.0051, +0.0027], p_t=0.6259, p_perm=0.6353)
+  solver_only_4x - base_only  : +0.0047 [-0.0009, +0.0104] (boot [+0.0007, +0.0101], p_t=0.09523, p_perm=0.0906)
