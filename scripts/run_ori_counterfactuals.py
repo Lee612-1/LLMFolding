@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 from run_confirm160_s3_orientation_assay import parse_and_convert
-from run_confirm32_s4_p1b_fixed import _blind_order_perm, _fixed_ep_score_perm, _rewired_ep_perm_exact_sep
+from llmfold.utils.counterfactuals import _blind_order_perm, _fixed_ep_score_perm, _rewired_ep_perm_exact_sep
 
 
 def serialize_evidence_packet(seq: str, neff: float, dca_top40: List[dict]) -> str:

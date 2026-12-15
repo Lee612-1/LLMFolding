@@ -102,8 +102,18 @@ def _dihedral(p0: np.ndarray, p1: np.ndarray, p2: np.ndarray, p3: np.ndarray) ->
 
 
 def _compute_esmfold_skills_raw(gt_df: pd.DataFrame) -> pd.Series:
-    """Compute unrounded float64 equal-family ESMFold directed-theta skills using reconstructed virtual CB (matching trRosetta)."""
+    """Compute unrounded float64 equal-family ESMFold directed-theta skills using reconstructed virtual CB (matching trRosetta).
+
+    Falls back to the pre-computed `results/confirm160/esmfold_confirm160_skills.csv` when raw ESMFold PDBs
+    are not present locally.
+    """
     esm_dir = RES / "esmfold_v1"
+    precomp = RES / "esmfold_confirm160_skills.csv"
+    req_tids = gt_df[gt_df["gt_d"] < 20.0]["target_id"].unique()
+    has_all_pdbs = esm_dir.exists() and all((esm_dir / f"{tid}.pdb").exists() for tid in req_tids)
+    if (not has_all_pdbs) and precomp.exists():
+        edf = pd.read_csv(precomp)
+        return pd.Series(edf["esmfold_th_skill"].values, index=edf["target_id"].values)
     out = {}
     for tid, grp in gt_df[gt_df["gt_d"] < 20.0].groupby("target_id"):
         pdb_p = esm_dir / f"{tid}.pdb"

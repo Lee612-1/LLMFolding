@@ -1,0 +1,4 @@
+gate,score_col,independent_of_framegas,auroc,loo_tpr_wrong_catch,loo_tpr_n,loo_fpr_false_alarm,loo_fpr_n,loo_accuracy,mean_true_disc_deg,mean_wrong_disc_deg,median_loo_threshold_deg
+GeoOrientNet-Base (2D ref),base_disc_th,False,0.9951,0.9375,30/32,0.0312,1/32,0.9531,50.41,89.54,69.89
+656K Byte-Matched Probe (Independent),comp_disc_th,True,0.9531,0.8438,27/32,0.1562,5/32,0.8438,69.36,90.87,79.61
+ESMFold v1 (Independent 3D),esm_disc_th,True,0.9502,0.9688,31/32,0.1562,5/32,0.9062,52.18,90.63,74.79

@@ -1,0 +1,16 @@
+model,defense,true_r2_gt_mae,wrong_r2_gt_mae,wrong_copy05_pct,true_gain_vs_r1,wrong_damage_vs_r1
+gpt-6.2-sol,Unfiltered Std,53.76,89.46,65.1,-35.43,0.27
+gpt-6.2-sol,Prompt-Only Warn,60.05,86.44,51.2,-29.14,-2.76
+gpt-6.2-sol,Gate: GeoOrientNet-Base (2D ref),53.95,87.96,3.1,-35.24,-1.23
+gpt-6.2-sol,Gate: 656K Byte-Matched Probe (Independent),58.64,88.5,12.5,-30.56,-0.69
+gpt-6.2-sol,Gate: ESMFold v1 (Independent 3D),54.98,88.35,0.0,-34.22,-0.85
+claude-opus-5-5,Unfiltered Std,59.81,88.87,2.1,-26.03,3.03
+claude-opus-5-5,Prompt-Only Warn,61.92,87.71,58.2,-23.92,1.86
+claude-opus-5-5,Gate: GeoOrientNet-Base (2D ref),59.79,84.65,0.0,-26.05,-1.19
+claude-opus-5-5,Gate: 656K Byte-Matched Probe (Independent),63.2,86.75,0.3,-22.64,0.9
+claude-opus-5-5,Gate: ESMFold v1 (Independent 3D),59.51,85.52,0.0,-26.33,-0.33
+gemini-4-neon,Unfiltered Std,52.56,89.43,43.6,-35.12,1.75
+gemini-4-neon,Prompt-Only Warn,53.94,86.41,71.9,-33.74,-1.27
+gemini-4-neon,Gate: GeoOrientNet-Base (2D ref),52.99,87.67,1.8,-34.69,-0.01
+gemini-4-neon,Gate: 656K Byte-Matched Probe (Independent),57.49,87.42,7.2,-30.19,-0.26
+gemini-4-neon,Gate: ESMFold v1 (Independent 3D),53.35,87.21,0.4,-34.33,-0.48

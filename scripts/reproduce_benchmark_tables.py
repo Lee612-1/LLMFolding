@@ -109,7 +109,25 @@ def _parse_cif_loop(lines: list[str], prefix: str) -> tuple[list[str], list[list
 
 
 def audit_retained_construct_tags(man_df: pd.DataFrame) -> tuple[set[str], int, int, int]:
-    """Match deposited _struct_ref_seq_dif expression-tag/cloning-artifact residues to cleaned PDB CA coordinates at 3-decimal PDB precision."""
+    """Match deposited _struct_ref_seq_dif expression-tag/cloning-artifact residues to cleaned PDB CA coordinates at 3-decimal PDB precision.
+
+    Falls back to the pre-audited `confirm160_construct_tag_audit.json` (or `has_construct_tag` column
+    in `confirm160_with_depth.csv`) when raw mmCIF/PDB archives are not present locally.
+    """
+    if (not CIF_DIR.exists() or not PDB_DIR.exists()):
+        audit_json = ROOT / "data" / "manifests" / "confirm160_construct_tag_audit.json"
+        if audit_json.exists():
+            obj = json.loads(audit_json.read_text())
+            return (
+                set(obj["tagged_chains"]),
+                int(obj["n_expr_tag_residues"]),
+                int(obj["n_cloning_artifact_residues"]),
+                int(obj["n_tagged_in_2026"]),
+            )
+        if "has_construct_tag" in man_df.columns:
+            tagged = set(man_df.loc[man_df["has_construct_tag"] == 1, "target_id"].astype(str))
+            n_2026 = int(((man_df["has_construct_tag"] == 1) & (man_df["cohort"].astype(str) == "temporal_2026")).sum())
+            return tagged, 0, 0, n_2026
     tagged_chains: set[str] = set()
     n_expr = 0
     n_clone = 0

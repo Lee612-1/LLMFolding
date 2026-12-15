@@ -1,0 +1,89 @@
+{
+  "bank_sha_matches": 32,
+  "regimes": {
+    "exact": {
+      "native": {
+        "mean_tm": 0.4856,
+        "sem": 0.0356,
+        "delta_vs_flat": 0.0524,
+        "p_vs_flat": 6.220340702210045e-05
+      },
+      "base": {
+        "mean_tm": 0.4477,
+        "sem": 0.0323,
+        "delta_vs_flat": 0.0145,
+        "p_vs_flat": 0.15834903674998352
+      },
+      "flat": {
+        "mean_tm": 0.4332,
+        "sem": 0.0319,
+        "delta_vs_flat": 0.0,
+        "p_vs_flat": 1.0
+      },
+      "native_12pair_only": {
+        "mean_tm": 0.4307,
+        "sem": 0.0325,
+        "delta_vs_flat": -0.0025,
+        "p_vs_flat": 0.7813149948660227
+      },
+      "actual_sol": {
+        "mean_tm": 0.4228,
+        "sem": 0.0295,
+        "delta_vs_flat": -0.0104,
+        "p_vs_flat": 0.30685122488547995
+      },
+      "wrong_protein_echo": {
+        "mean_tm": 0.436,
+        "sem": 0.0319,
+        "delta_vs_flat": 0.0028,
+        "p_vs_flat": 0.8277107610856342
+      },
+      "wrong_vs_native": {
+        "delta": -0.0496,
+        "p": 0.00011135050205316634
+      }
+    },
+    "noisy_2A": {
+      "native": {
+        "mean_tm": 0.4951,
+        "sem": 0.0336,
+        "delta_vs_flat": 0.0463,
+        "p_vs_flat": 1.2851522278161037e-07
+      },
+      "base": {
+        "mean_tm": 0.4464,
+        "sem": 0.0316,
+        "delta_vs_flat": -0.0024,
+        "p_vs_flat": 0.7466958819802185
+      },
+      "flat": {
+        "mean_tm": 0.4488,
+        "sem": 0.03,
+        "delta_vs_flat": 0.0,
+        "p_vs_flat": 1.0
+      },
+      "native_12pair_only": {
+        "mean_tm": 0.4514,
+        "sem": 0.0297,
+        "delta_vs_flat": 0.0026,
+        "p_vs_flat": 0.5626463507828681
+      },
+      "actual_sol": {
+        "mean_tm": 0.4369,
+        "sem": 0.0297,
+        "delta_vs_flat": -0.0118,
+        "p_vs_flat": 0.13192815895326654
+      },
+      "wrong_protein_echo": {
+        "mean_tm": 0.439,
+        "sem": 0.0307,
+        "delta_vs_flat": -0.0098,
+        "p_vs_flat": 0.26191425557581943
+      },
+      "wrong_vs_native": {
+        "delta": -0.0561,
+        "p": 1.395629483004347e-06
+      }
+    }
+  }
+}

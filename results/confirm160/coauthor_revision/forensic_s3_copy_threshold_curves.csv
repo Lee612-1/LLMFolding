@@ -1,0 +1,11 @@
+model,cond,median_diff_deg,mean_diff_deg,copy_le_0.5deg_pct,copy_le_2deg_pct,copy_le_5deg_pct,copy_le_10deg_pct,copy_le_15deg_pct,copy_le_25deg_pct
+gpt-6.2-sol,unperturbed_solver,0.0,5.79,61.1,64.2,70.1,78.6,86.3,94.3
+gpt-6.2-sol,wrong_target_solver,0.0,3.78,65.1,69.9,74.3,83.7,90.8,98.3
+claude-opus-5-5,unperturbed_solver,10.85,21.31,1.3,8.2,24.0,46.5,60.9,75.5
+claude-opus-5-5,wrong_target_solver,16.6,28.78,2.1,8.2,19.1,35.9,47.0,61.3
+claude-opus-5-5,skeptical_true_solver,0.0,21.71,63.3,65.6,70.6,75.4,77.0,78.6
+claude-opus-5-5,skeptical_wrong_solver,0.0,33.51,58.2,59.9,62.4,64.1,65.9,68.2
+gemini-4-neon,unperturbed_solver,0.8,1.55,43.5,71.0,94.3,99.5,100.0,100.0
+gemini-4-neon,wrong_target_solver,0.8,3.06,43.6,76.2,93.8,97.4,97.9,98.0
+gemini-4-neon,skeptical_true_solver,0.0,5.43,93.8,93.8,93.8,93.9,94.0,94.3
+gemini-4-neon,skeptical_wrong_solver,0.0,26.69,71.9,72.1,72.5,73.8,74.5,75.1
